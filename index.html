@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Javier & Cristina · Nuestra boda</title>
+  <meta name="description" content="Javier y Cristina se casan. Toda la información de la boda y confirmación de asistencia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+
+  <!-- ===== Dibujos reutilizables ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="olive-branch" viewBox="0 0 200 60">
+      <path d="M5 32 C 50 30, 110 26, 195 30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <g fill="none" stroke="currentColor" stroke-width="1.1">
+        <ellipse cx="30" cy="22" rx="11" ry="4" transform="rotate(-25 30 22)"/>
+        <ellipse cx="42" cy="41" rx="11" ry="4" transform="rotate(22 42 41)"/>
+        <ellipse cx="66" cy="19" rx="12" ry="4.2" transform="rotate(-28 66 19)"/>
+        <ellipse cx="80" cy="39" rx="12" ry="4.2" transform="rotate(25 80 39)"/>
+        <ellipse cx="106" cy="16" rx="12" ry="4.2" transform="rotate(-30 106 16)"/>
+        <ellipse cx="120" cy="37" rx="12" ry="4.2" transform="rotate(24 120 37)"/>
+        <ellipse cx="146" cy="17" rx="11" ry="4" transform="rotate(-26 146 17)"/>
+        <ellipse cx="160" cy="38" rx="11" ry="4" transform="rotate(22 160 38)"/>
+        <ellipse cx="186" cy="24" rx="9" ry="3.6" transform="rotate(-15 186 24)"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="55" cy="33" r="3"/>
+        <circle cx="96" cy="31" r="3.2"/>
+        <circle cx="136" cy="31" r="3"/>
+      </g>
+    </symbol>
+
+    <symbol id="heart" viewBox="0 0 24 24">
+      <path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 4.3 2.6.7-1.3 2.1-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/>
+    </symbol>
+
+    <!-- Iconos del programa (línea fina) -->
+    <symbol id="i-rings" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><circle cx="18" cy="29" r="10"/><circle cx="30" cy="29" r="10"/><path d="M27 13l3-4 3 4-3 4z"/></g></symbol>
+    <symbol id="i-glasses" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10h10l-1 10a4 4 0 0 1-8 0z" transform="rotate(-12 15 20)"/><path d="M15 24v14M11 38h8" transform="rotate(-12 15 20)"/><path d="M28 10h10l-1 10a4 4 0 0 1-8 0z" transform="rotate(12 33 20)"/><path d="M33 24v14M29 38h8" transform="rotate(12 33 20)"/><path d="M22 6l2-3M26 6l-2-3M24 8V4" /></g></symbol>
+    <symbol id="i-dinner" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="24" cy="25" r="11"/><circle cx="24" cy="25" r="7"/><path d="M6 10v8a3 3 0 0 0 3 3v17M9 10v8M12 10v8a3 3 0 0 1-3 3"/><path d="M40 38V10c-3 2-4 6-4 12h4"/></g></symbol>
+    <symbol id="i-cake" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="10" y="32" width="28" height="9" rx="1"/><rect x="14" y="23" width="20" height="9" rx="1"/><rect x="18" y="15" width="12" height="8" rx="1"/><path d="M24 15v-5" stroke-linecap="round"/><path d="M24 6c1.5 1.5 1.5 3 0 4-1.5-1-1.5-2.5 0-4z"/></g></symbol>
+    <symbol id="i-music" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M18 34V11l20-4v23"/><ellipse cx="14" cy="34" rx="4.5" ry="3.5"/><ellipse cx="34" cy="30" rx="4.5" ry="3.5"/><path d="M18 17l20-4"/></g></symbol>
+    <symbol id="i-bus" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="9" y="8" width="30" height="28" rx="4"/><path d="M9 22h30M14 8v14M34 8v14M24 8v14"/><circle cx="16" cy="30" r="2"/><circle cx="32" cy="30" r="2"/><path d="M13 36v4M35 36v4"/></g></symbol>
+
+    <!-- Siluetas dress code -->
+    <symbol id="i-dress" viewBox="0 0 80 120"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 6l2 18M48 6l-2 18"/><path d="M34 24q6 4 12 0l-2 20q-4 2-8 0z"/><path d="M36 44Q26 78 12 112q28 7 56 0Q54 78 44 44"/><path d="M40 47q-4 30-12 62M40 47q4 30 12 62" opacity=".5"/></g></symbol>
+    <symbol id="i-suit" viewBox="0 0 80 120"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M22 18l10-8 8 14 8-14 10 8 6 92H16z"/><path d="M32 10l4 40 4-26M48 10l-4 40-4-26"/><path d="M38 24h4l1 4-3 22-3-22z"/><circle cx="40" cy="66" r="1.4"/><circle cx="40" cy="78" r="1.4"/><path d="M24 74h9"/><path d="M22 18L14 104M58 18l8 86" opacity=".5"/></g></symbol>
+  </svg>
+
+  <!-- ============ SOBRE DE BIENVENIDA ============ -->
+  <div class="intro" id="intro">
+    <svg class="intro-branch"><use href="#olive-branch"/></svg>
+    <p class="intro-kicker">Os ha llegado una carta de</p>
+    <h2 class="intro-names">Javier &amp; Cristina</h2>
+
+    <button class="envelope" id="envelope" aria-label="Abrir la invitación">
+      <span class="env-back"></span>
+      <span class="env-letter">
+        <span class="letter-script">¡Nos casamos!</span>
+        <span class="letter-small" data-fecha="corta"></span>
+      </span>
+      <span class="env-pocket"></span>
+      <span class="env-flap"></span>
+      <span class="env-seal">J<em>&amp;</em>C</span>
+    </button>
+
+    <p class="intro-hint">Toca el sobre para abrirlo</p>
+  </div>
+
+  <!-- ============ PORTADA ============ -->
+  <header class="hero" id="inicio">
+    <svg class="hero-corner hc-left"><use href="#olive-branch"/></svg>
+    <svg class="hero-corner hc-right"><use href="#olive-branch"/></svg>
+
+    <div class="hero-frame">
+      <svg class="branch branch-top"><use href="#olive-branch"/></svg>
+      <p class="kicker">Nos casamos</p>
+      <h1 class="hero-names">
+        <span>Javier</span>
+        <span class="amp">&amp;</span>
+        <span>Cristina</span>
+      </h1>
+      <div class="hero-date-row">
+        <span class="hd-line"></span>
+        <p class="hero-date" data-fecha="corta"></p>
+        <span class="hd-line"></span>
+      </div>
+      <p class="hero-place" data-config="lugarNombre"></p>
+      <svg class="branch branch-bottom"><use href="#olive-branch"/></svg>
+      <a href="#rsvp" class="btn">Confirmar asistencia</a>
+
+      <!-- Sello giratorio -->
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 100 100" class="badge-text">
+          <defs><path id="circlePath" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
+          <text><textPath href="#circlePath" id="badge-text">JAVIER &amp; CRISTINA · NOS CASAMOS · </textPath></text>
+        </svg>
+        <svg class="badge-heart"><use href="#heart"/></svg>
+      </div>
+    </div>
+
+    <a href="#bienvenida" class="scroll-arrow" aria-label="Ver más">
+      <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </header>
+
+  <!-- Cinta en movimiento -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+
+  <main>
+    <!-- ============ BIENVENIDA ============ -->
+    <section class="section welcome reveal" id="bienvenida">
+      <svg class="heart-line" viewBox="0 0 220 40" aria-hidden="true">
+        <path d="M2 26 C 40 26, 60 30, 88 24 C 100 21, 96 8, 104 8 C 110 8, 112 14, 110 18 C 108 14, 110 8, 116 8 C 124 8, 120 21, 132 24 C 160 30, 180 26, 218 26" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <h2 class="script-title">Queridos amigos y familia</h2>
+      <p class="lead">
+        Después de tantos momentos compartidos, hemos decidido dar el paso más bonito de todos.
+        Nos encantaría que nos acompañarais en un día tan especial para nosotros.
+      </p>
+      <p class="lead">Aquí encontraréis todo lo que necesitáis saber.</p>
+      <p class="signature">Javier &amp; Cristina</p>
+    </section>
+
+    <!-- ============ CUENTA ATRÁS + CALENDARIO ============ -->
+    <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 80 480 0 720 35 C 960 70 1200 5 1440 40 V70 H0Z"/></svg>
+    <section class="countdown-section" id="cuenta-atras">
+      <div class="cd-grid">
+        <div class="arch reveal">
+          <p class="kicker light">Hasta nuestro gran día quedan</p>
+          <div class="countdown" id="countdown">
+            <div class="cd-unit"><span class="cd-num" id="cd-days">0</span><span class="cd-label">días</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd-hours">0</span><span class="cd-label">horas</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd-mins">0</span><span class="cd-label">min</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd-secs">0</span><span class="cd-label">seg</span></div>
+          </div>
+          <p class="countdown-done" id="countdown-done" hidden>¡Hoy es el gran día!</p>
+          <p class="arch-date" data-fecha="larga"></p>
+        </div>
+
+        <div class="calendar reveal">
+          <p class="cal-title" id="cal-title"></p>
+          <div class="cal-grid" id="cal-grid"></div>
+          <p class="cal-foot">Guardad la fecha</p>
+        </div>
+      </div>
+    </section>
+    <svg class="wave wave-bottom" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 80 480 0 720 35 C 960 70 1200 5 1440 40 V70 H0Z"/></svg>
+
+    <!-- ============ UBICACIÓN ============ -->
+    <section class="section deco" id="lugar">
+      <svg class="corner-branch cb-right" aria-hidden="true"><use href="#olive-branch"/></svg>
+      <div class="section-head reveal">
+        <p class="kicker">Ceremonia y celebración</p>
+        <h2 class="script-title">El lugar</h2>
+      </div>
+
+      <div class="place-grid reveal">
+        <div class="place-card">
+          <div class="place-inner">
+            <svg class="branch small"><use href="#olive-branch"/></svg>
+            <h3 data-config="lugarNombre"></h3>
+            <p class="muted" data-config="lugarDireccion"></p>
+            <div class="place-info">
+              <div>
+                <span class="info-label">Fecha</span>
+                <span data-fecha="larga"></span>
+              </div>
+              <div>
+                <span class="info-label">Hora</span>
+                <span data-fecha="hora"></span>
+              </div>
+            </div>
+            <a class="btn btn-outline" id="maps-link" href="#" target="_blank" rel="noopener">Cómo llegar</a>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <iframe id="map" title="Mapa del lugar de la boda" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROGRAMA ============ -->
+    <section class="section program-section" id="programa">
+      <div class="section-head reveal">
+        <p class="kicker">Así será el día</p>
+        <h2 class="script-title">Programa</h2>
+      </div>
+      <ol class="program reveal">
+        <li><span class="p-time">17:30</span><span class="p-icon"><svg><use href="#i-rings"/></svg></span><span class="p-name">Ceremonia</span></li>
+        <li><span class="p-time">18:30</span><span class="p-icon"><svg><use href="#i-glasses"/></svg></span><span class="p-name">Cóctel</span></li>
+        <li><span class="p-time">20:30</span><span class="p-icon"><svg><use href="#i-dinner"/></svg></span><span class="p-name">Banquete</span></li>
+        <li><span class="p-time">23:00</span><span class="p-icon"><svg><use href="#i-cake"/></svg></span><span class="p-name">Tarta y primer baile</span></li>
+        <li><span class="p-time">23:30</span><span class="p-icon"><svg><use href="#i-music"/></svg></span><span class="p-name">¡Fiesta!</span></li>
+      </ol>
+      <p class="note reveal">* Horario orientativo</p>
+    </section>
+
+    <!-- ============ AUTOBUSES ============ -->
+    <section class="section bus-section deco" id="autobuses">
+      <svg class="corner-branch cb-left" aria-hidden="true"><use href="#olive-branch"/></svg>
+      <div class="section-head reveal">
+        <svg class="section-icon"><use href="#i-bus"/></svg>
+        <p class="kicker">Para que solo os preocupéis de disfrutar</p>
+        <h2 class="script-title">Autobuses</h2>
+        <p class="lead small">
+          Habrá autobuses para ir y volver del lugar de celebración.
+          Indicadnos en el formulario si vais a utilizarlos para reservar vuestra plaza.
+        </p>
+      </div>
+
+      <div class="bus-grid">
+        <div class="bus-card reveal">
+          <p class="bus-title">Ida</p>
+          <ol class="timeline">
+            <li><span class="t-time">16:00</span><span class="t-dot"></span><span class="t-text"><strong>Salida</strong><br><span class="muted">Punto de recogida por confirmar</span></span></li>
+            <li><span class="t-time">16:20</span><span class="t-dot"></span><span class="t-text"><strong>Segunda parada</strong><br><span class="muted">Por confirmar</span></span></li>
+            <li><span class="t-time">16:45</span><span class="t-dot"></span><span class="t-text"><strong>Llegada</strong><br><span class="muted" data-config="lugarNombre"></span></span></li>
+          </ol>
+        </div>
+        <div class="bus-card reveal">
+          <p class="bus-title">Vuelta</p>
+          <ol class="timeline">
+            <li><span class="t-time">00:30</span><span class="t-dot"></span><span class="t-text"><strong>Primer autobús</strong><br><span class="muted">Para los que se retiran pronto</span></span></li>
+            <li><span class="t-time">03:00</span><span class="t-dot"></span><span class="t-text"><strong>Segundo autobús</strong><br><span class="muted">Para los más bailongos</span></span></li>
+            <li><span class="t-time">05:30</span><span class="t-dot"></span><span class="t-text"><strong>Último autobús</strong><br><span class="muted">Fin de fiesta</span></span></li>
+          </ol>
+        </div>
+      </div>
+      <p class="note reveal">* Horarios provisionales, os avisaremos de cualquier cambio.</p>
+    </section>
+
+    <!-- ============ DRESS CODE ============ -->
+    <svg class="wave wave-beige" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 80 480 0 720 35 C 960 70 1200 5 1440 40 V70 H0Z"/></svg>
+    <section class="dress-section" id="dress-code">
+      <div class="section reveal">
+        <div class="section-head">
+          <p class="kicker">Cómo vestir</p>
+          <h2 class="script-title">Dress code</h2>
+          <p class="dress-label">Formal</p>
+          <p class="lead small">
+            Queremos veros guapísimos, pero sobre todo cómodos para bailar toda la noche.
+          </p>
+        </div>
+
+        <div class="dress-grid">
+          <div class="dress-card">
+            <svg class="dress-fig"><use href="#i-dress"/></svg>
+            <p class="dress-who">Ellas</p>
+            <p class="muted">Vestido largo, midi o de cóctel. Mono elegante también vale.</p>
+          </div>
+          <div class="dress-card">
+            <svg class="dress-fig"><use href="#i-suit"/></svg>
+            <p class="dress-who">Ellos</p>
+            <p class="muted">Traje. La corbata es opcional.</p>
+          </div>
+        </div>
+
+        <div class="palette">
+          <p class="kicker">Si os apetece, estos tonos combinan con nuestro día</p>
+          <div class="swatches">
+            <span class="swatch" style="--c:#5f6a45" title="Verde oliva"><i></i>Oliva</span>
+            <span class="swatch" style="--c:#a4ab88" title="Verde salvia"><i></i>Salvia</span>
+            <span class="swatch" style="--c:#c9b48f" title="Arena"><i></i>Arena</span>
+            <span class="swatch" style="--c:#b7714f" title="Terracota"><i></i>Terracota</span>
+            <span class="swatch" style="--c:#6e4b37" title="Chocolate"><i></i>Chocolate</span>
+          </div>
+        </div>
+
+        <p class="dress-note">
+          <svg class="heart-mini"><use href="#heart"/></svg>
+          El blanco y sus tonos (marfil, crema) se los dejamos a la novia.
+        </p>
+      </div>
+    </section>
+    <svg class="wave wave-beige wave-bottom" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 80 480 0 720 35 C 960 70 1200 5 1440 40 V70 H0Z"/></svg>
+
+    <!-- ============ REGALO ============ -->
+    <section class="section gift-section reveal" id="regalo">
+      <div class="gift-card">
+        <p class="kicker">Regalo</p>
+        <h2 class="script-title">Vuestra presencia</h2>
+        <p class="lead small">
+          es nuestro mejor regalo. Si además queréis tener un detalle con nosotros,
+          podéis hacerlo en esta cuenta:
+        </p>
+        <div class="iban">
+          <span id="iban-text" data-config="iban"></span>
+          <button type="button" class="copy-btn" id="copy-iban">Copiar</button>
+        </div>
+        <p class="muted small-text">Titulares: Javier y Cristina</p>
+      </div>
+    </section>
+
+    <!-- ============ RSVP ============ -->
+    <section class="section rsvp-section" id="rsvp">
+      <div class="rsvp-card reveal">
+        <div class="section-head">
+          <svg class="branch small"><use href="#olive-branch"/></svg>
+          <h2 class="script-title">¿Vendrás?</h2>
+          <p class="kicker">Confirma tu asistencia</p>
+          <p class="lead small">Nos ayudarías mucho respondiendo antes del <strong data-fecha="limite"></strong>.</p>
+        </div>
+
+        <form id="rsvp-form" novalidate>
+          <div class="field">
+            <label for="nombre">Nombre y apellidos *</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" required />
+            <span class="error" data-error-for="nombre">Escribe tu nombre, por favor</span>
+          </div>
+
+          <div class="field">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" autocomplete="tel" />
+          </div>
+
+          <fieldset class="field">
+            <legend>¿Podrás acompañarnos? *</legend>
+            <div class="choice-row">
+              <label class="choice">
+                <input type="radio" name="asistencia" value="Sí" required />
+                <span>Sí, ¡allí estaré!</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="asistencia" value="No" />
+                <span>No podré ir</span>
+              </label>
+            </div>
+            <span class="error" data-error-for="asistencia">Indícanos si vendrás</span>
+          </fieldset>
+
+          <div id="attending-fields" hidden>
+            <div class="field">
+              <label for="alergias">Alergias o intolerancias</label>
+              <textarea id="alergias" name="alergias" rows="2" placeholder="Ej.: celiaquía, frutos secos, vegetariano… Déjalo vacío si no tienes ninguna"></textarea>
+            </div>
+
+            <div class="field">
+              <span class="label-like">¿Cuántos acompañantes vienen contigo?</span>
+              <div class="stepper">
+                <button type="button" class="step-btn" id="comp-minus" aria-label="Quitar acompañante">−</button>
+                <output id="comp-count">0</output>
+                <button type="button" class="step-btn" id="comp-plus" aria-label="Añadir acompañante">+</button>
+              </div>
+              <p class="hint">Si sois varios, añade aquí a cada uno con sus alergias.</p>
+            </div>
+
+            <div id="companions"></div>
+
+            <fieldset class="field">
+              <legend>¿Usaréis el autobús?</legend>
+              <div class="choice-row wrap">
+                <label class="choice"><input type="radio" name="bus" value="Ida y vuelta" /><span>Ida y vuelta</span></label>
+                <label class="choice"><input type="radio" name="bus" value="Solo ida" /><span>Solo ida</span></label>
+                <label class="choice"><input type="radio" name="bus" value="Solo vuelta" /><span>Solo vuelta</span></label>
+                <label class="choice"><input type="radio" name="bus" value="No" /><span>No</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="field">
+            <label for="mensaje">Un mensaje para los novios</label>
+            <textarea id="mensaje" name="mensaje" rows="3" placeholder="Opcional"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-full" id="submit-btn">Enviar respuesta</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+
+        <div class="thanks" id="thanks" hidden>
+          <svg class="branch"><use href="#olive-branch"/></svg>
+          <h3 class="script-title">¡Gracias!</h3>
+          <p class="lead small" id="thanks-text"></p>
+          <button type="button" class="btn btn-outline" id="another">Enviar otra respuesta</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <svg class="wave wave-footer" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 80 480 0 720 35 C 960 70 1200 5 1440 40 V70 H0Z"/></svg>
+    <p class="footer-kicker">Con muchas ganas de veros</p>
+    <p class="footer-names">Javier &amp; Cristina</p>
+    <svg class="branch small"><use href="#olive-branch"/></svg>
+    <p class="kicker light" data-fecha="corta"></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
