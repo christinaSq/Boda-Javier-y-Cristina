@@ -71,7 +71,8 @@ function fillContent() {
 function buildCalendar() {
   const year = weddingDate.getFullYear();
   const month = weddingDate.getMonth();
-  $("#cal-title").textContent = weddingDate.toLocaleDateString("es-ES", { month: "long", year: "numeric" });
+  $("#cal-title").innerHTML =
+    weddingDate.toLocaleDateString("es-ES", { month: "long" }) + `<span class="cal-year">${year}</span>`;
 
   const grid = $("#cal-grid");
   const days = ["L", "M", "X", "J", "V", "S", "D"];
@@ -113,13 +114,15 @@ function setupIntro() {
   const envelope = $("#envelope");
   envelope.addEventListener("click", () => {
     if (envelope.classList.contains("open")) return;
+    // 1) se rompe el sello  2) se abre la solapa  3) sale la carta  4) se desvanece
+    intro.classList.add("opening");
     envelope.classList.add("open");
     setTimeout(() => {
+      window.scrollTo(0, 0);
       intro.classList.add("gone");
       document.body.classList.remove("locked");
-      window.scrollTo(0, 0);
-    }, 1700);
-    setTimeout(() => intro.remove(), 2700);
+    }, 2700);
+    setTimeout(() => intro.remove(), 3900);
   });
 }
 
