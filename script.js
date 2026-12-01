@@ -40,7 +40,10 @@ function fillContent() {
   const pad = (n) => String(n).padStart(2, "0");
   const formats = {
     corta: `${pad(weddingDate.getDate())} · ${pad(weddingDate.getMonth() + 1)} · ${weddingDate.getFullYear()}`,
-    larga: weddingDate.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+    larga: (() => {
+      const s = weddingDate.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    })(),
     hora: weddingDate.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }) + " h",
     limite: new Date(CONFIG.fechaLimiteRSVP + "T12:00").toLocaleDateString("es-ES", { day: "numeric", month: "long" }),
   };
@@ -71,21 +74,64 @@ function fillContent() {
 function buildCalendar() {
   const year = weddingDate.getFullYear();
   const month = weddingDate.getMonth();
-  $("#cal-title").innerHTML =
-    weddingDate.toLocaleDateString("es-ES", { month: "long" }) + `<span class="cal-year">${year}</span>`;
+  $("#cal-title").textContent = weddingDate.toLocaleDateString("es-ES", { month: "long" });
+  $("#cal-year").textContent = year;
 
   const grid = $("#cal-grid");
   const days = ["L", "M", "X", "J", "V", "S", "D"];
   let html = days.map((d) => `<span class="wd">${d}</span>`).join("");
   const offset = (new Date(year, month, 1).getDay() + 6) % 7; // lunes = 0
   const total = new Date(year, month + 1, 0).getDate();
-  for (let i = 0; i < offset; i++) html += `<span></span>`;
+  for (let i = 0; i < offset; i++) html += `<span class="d"></span>`;
   for (let d = 1; d <= total; d++) {
+    const weekend = (offset + d - 1) % 7 >= 5 ? " we" : "";
     html += d === weddingDate.getDate()
       ? `<span class="d wedding"><svg><use href="#heart"/></svg><b>${d}</b></span>`
-      : `<span class="d">${d}</span>`;
+      : `<span class="d${weekend}">${d}</span>`;
   }
+  // completar la última semana para que las líneas lleguen al final
+  const cells = offset + total;
+  for (let i = cells; i % 7 !== 0; i++) html += `<span class="d"></span>`;
   grid.innerHTML = html;
+}
+
+/* ---------- Añadir al calendario ---------- */
+function setupAddToCalendar() {
+  const start = weddingDate;
+  const end = new Date(start.getTime() + 12 * 3600 * 1000);
+  const fmt = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const title = "Boda de Javier y Cristina";
+  const place = `${CONFIG.lugarNombre}, ${CONFIG.lugarDireccion}`;
+
+  $("#gcal").href =
+    "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+    `&text=${encodeURIComponent(title)}` +
+    `&dates=${fmt(start)}/${fmt(end)}` +
+    `&location=${encodeURIComponent(place)}` +
+    `&details=${encodeURIComponent("¡Os esperamos!")}`;
+
+  $("#ical").addEventListener("click", (e) => {
+    e.preventDefault();
+    const ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Boda Javier y Cristina//ES",
+      "BEGIN:VEVENT",
+      `UID:boda-javier-cristina-${fmt(start)}`,
+      `DTSTAMP:${fmt(new Date())}`,
+      `DTSTART:${fmt(start)}`,
+      `DTEND:${fmt(end)}`,
+      `SUMMARY:${title}`,
+      `LOCATION:${place.replace(/,/g, "\\,")}`,
+      "END:VEVENT", "END:VCALENDAR",
+    ].join("\r\n");
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "boda-javier-cristina.ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
 }
 
 /* ---------- Copiar número de cuenta ---------- */
@@ -344,6 +390,7 @@ function setupForm() {
 /* ---------- Inicio ---------- */
 fillContent();
 buildCalendar();
+setupAddToCalendar();
 setupCopy();
 setupIntro();
 setupCountdown();

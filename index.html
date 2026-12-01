@@ -345,6 +345,8 @@
     <section class="countdown-section" id="cuenta-atras">
       <div class="cd-grid">
         <div class="arch reveal">
+          <svg class="branch small cd-branch" aria-hidden="true"><use href="#olive-branch"/></svg>
+          <h2 class="cd-title">Cuenta atrás</h2>
           <p class="kicker light">Hasta nuestro gran día quedan</p>
           <div class="countdown" id="countdown">
             <div class="cd-unit"><span class="cd-num" id="cd-days">0</span><span class="cd-label">días</span></div>
@@ -354,12 +356,28 @@
           </div>
           <p class="countdown-done" id="countdown-done" hidden>¡Hoy es el gran día!</p>
           <p class="arch-date" data-fecha="larga"></p>
+          <svg class="sketch cd-sketch" aria-hidden="true"><use href="#d-toast"/></svg>
         </div>
 
         <div class="calendar reveal">
+          <svg class="cal-corner cc-tl" aria-hidden="true"><use href="#olive-branch"/></svg>
+          <svg class="cal-corner cc-br" aria-hidden="true"><use href="#olive-branch"/></svg>
+          <p class="cal-kicker">Save the date</p>
           <p class="cal-title" id="cal-title"></p>
+          <p class="cal-year" id="cal-year"></p>
           <div class="cal-grid" id="cal-grid"></div>
-          <p class="cal-foot">Guardad la fecha</p>
+          <p class="cal-foot">
+            <svg class="heart-mini" aria-hidden="true"><use href="#heart"/></svg>
+            <span data-fecha="larga"></span> · <span data-fecha="hora"></span><br>
+            <span data-config="lugarNombre"></span>
+          </p>
+          <div class="cal-add">
+            <span class="cal-add-label">Añadir al calendario</span>
+            <div class="cal-add-btns">
+              <a class="pill" id="gcal" href="#" target="_blank" rel="noopener">Google</a>
+              <a class="pill" id="ical" href="#">Apple / Outlook</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
