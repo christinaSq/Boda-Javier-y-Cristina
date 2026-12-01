@@ -1031,63 +1031,45 @@ body::after {
 /* ---------- Dress code ---------- */
 .dress-section { background: var(--beige); }
 .dress-section .section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
-.dress-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.9rem;
-  font-family: var(--sans);
-  font-size: 0.85rem;
-  letter-spacing: 0.45em;
-  text-transform: uppercase;
-  color: var(--olive-dark);
-  margin: 0.4rem 0 1rem;
-}
-.dress-label::before,
-.dress-label::after { content: ""; width: 32px; height: 1px; background: var(--olive); }
-.dress-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  max-width: 620px;
-  margin: 0 auto 2.8rem;
-}
-.dress-card {
+.palette {
+  max-width: 640px;
+  margin: 0 auto;
   background: var(--paper);
-  border-radius: 140px 140px var(--radius) var(--radius);
-  padding: 2.4rem 1.4rem 1.6rem;
   border: 1px solid var(--beige-dark);
+  border-radius: var(--radius);
+  padding: 2.2rem 1.5rem 2rem;
+  position: relative;
 }
-.dress-fig { width: 80px; height: 120px; color: var(--olive); display: block; margin: 0 auto; }
-.dress-who {
-  font-family: var(--script);
-  font-size: 2.2rem;
-  color: var(--olive-dark);
-  margin: 0.4rem 0 0.2rem;
-  line-height: 1.1;
+.palette::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--beige);
+  border-radius: 9px;
+  pointer-events: none;
 }
-.dress-card .muted { margin: 0; font-size: 1.02rem; }
-
 .swatches {
   display: flex;
   justify-content: center;
-  gap: 1.1rem;
+  gap: 1.6rem;
   flex-wrap: wrap;
-  margin-top: 1rem;
+  margin-top: 1.4rem;
+  position: relative;
 }
 .swatch {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.7rem;
   font-family: var(--sans);
-  font-size: 0.56rem;
+  font-size: 0.58rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
 }
 .swatch i {
-  width: 50px;
-  height: 50px;
+  width: 66px;
+  height: 66px;
   border-radius: 50%;
   background: var(--c);
   box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--beige-dark);
@@ -1304,7 +1286,8 @@ input:focus, textarea:focus, select:focus {
   margin-top: 0.35rem;
 }
 .field.invalid .error { display: block; }
-.field.invalid input[type="text"] { border-color: #b8735f; }
+.field.invalid input[type="text"],
+.field.invalid textarea { border-color: #b8735f; }
 
 .form-status { text-align: center; font-style: italic; color: var(--muted); min-height: 1.4em; margin: 1rem 0 0; }
 .form-status.err { color: #9a4b3a; }
@@ -1385,16 +1368,14 @@ input:focus, textarea:focus, select:focus {
   .gift-card { padding: 2.6rem 1.5rem 2.2rem; }
   .iban { flex-direction: column; border-radius: 14px; padding: 1rem 1.2rem; gap: 0.7rem; }
   .quote-card { padding: 2.2rem 1.5rem; }
-  .swatches { gap: 0.9rem 0.6rem; }
-  .swatch { width: 56px; font-size: 0.48rem; letter-spacing: 0.1em; }
-  .swatch i { width: 38px; height: 38px; }
+  .swatches { gap: 1rem 0.5rem; }
+  .swatch { width: 54px; font-size: 0.48rem; letter-spacing: 0.1em; }
+  .swatch i { width: 44px; height: 44px; }
   #iban-text { font-size: 0.78rem; letter-spacing: 0.04em; }
   .program-section { border-width: 8px; padding-left: 1rem; padding-right: 1rem; }
   .program-section::before { left: 5px; }
   .program-section::after { right: 5px; }
-  .dress-grid { gap: 0.8rem; }
-  .dress-card { padding: 2rem 1.1rem 1.4rem; }
-  .dress-card .muted { font-size: 0.95rem; }
+  .palette { padding: 1.9rem 1rem 1.7rem; }
   .wave { height: 34px; }
   .wave-footer { top: -33px; }
 }

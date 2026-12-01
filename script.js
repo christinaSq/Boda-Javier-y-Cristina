@@ -237,6 +237,17 @@ function setupForm() {
   );
   $("#nombre").addEventListener("input", (e) => e.target.closest(".field").classList.remove("invalid"));
 
+  // Alergias: si responde "Sí", pedimos cuál
+  const alergiasField = $("#alergias-field");
+  $$('input[name="tieneAlergias"]').forEach((r) =>
+    r.addEventListener("change", () => {
+      alergiasField.hidden = r.value !== "Sí";
+      r.closest(".field").classList.remove("invalid");
+      if (r.value === "Sí") $("#alergias").focus();
+    })
+  );
+  $("#alergias").addEventListener("input", () => alergiasField.classList.remove("invalid"));
+
   function companionTemplate(i) {
     const div = document.createElement("div");
     div.className = "companion";
@@ -295,6 +306,14 @@ function setupForm() {
       $('input[name="asistencia"]').closest(".field").classList.add("invalid");
       ok = false;
     }
+    const tiene = $('input[name="tieneAlergias"]:checked');
+    if (!tiene) {
+      $('input[name="tieneAlergias"]').closest(".field").classList.add("invalid");
+      ok = false;
+    } else if (tiene.value === "Sí" && !$("#alergias").value.trim()) {
+      alergiasField.classList.add("invalid");
+      ok = false;
+    }
     if (asis && asis.value === "Sí") {
       $$('[data-comp="nombre"]', companionsBox).forEach((inp) => {
         if (!inp.value.trim()) {
@@ -324,7 +343,7 @@ function setupForm() {
       nombre: $("#nombre").value.trim(),
       telefono: $("#telefono").value.trim(),
       asistencia: asiste ? "Sí" : "No",
-      alergias: asiste ? $("#alergias").value.trim() : "",
+      alergias: $('input[name="tieneAlergias"]:checked').value === "Sí" ? $("#alergias").value.trim() : "No",
       numAcompanantes: companions.length,
       acompanantes: companions,
       totalPersonas: asiste ? 1 + companions.length : 0,
@@ -382,6 +401,7 @@ function setupForm() {
     form.reset();
     setCount(0);
     attendingFields.hidden = true;
+    alergiasField.hidden = true;
     $("#thanks").hidden = true;
     form.hidden = false;
   });
